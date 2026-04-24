@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conócenos | Talentary Empresas – Lima, Perú</title>
+  <meta name="description" content="Conoce a Talentary Empresas: misión, visión, valores y cultura. Somos el aliado estratégico de RRHH con más de 95% de renovación de contratos en Perú." />
+  <link rel="canonical" href="https://talentaryempresas.com/talentary-empresas/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-deep:   #0A1F5C;
+      --blue-mid:    #1A3A8F;
+      --blue-bright: #2557D6;
+      --blue-light:  #4B7BF5;
+      --blue-sky:    #E8EEFF;
+      --accent:      #00C2FF;
+      --white:       #FFFFFF;
+      --gray-100:    #F4F6FB;
+      --gray-300:    #C8D0E0;
+      --gray-500:    #7A8AA8;
+      --gray-800:    #1E2A40;
+      --font-head:   'Syne', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --radius:      16px;
+      --radius-sm:   8px;
+      --transition:  0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-body); color: var(--gray-800); background: var(--white); overflow-x: hidden; line-height: 1.65; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: 90%; max-width: 1160px; margin: 0 auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 50px;
+      font-family: var(--font-head); font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; border: none; transition: var(--transition); letter-spacing: 0.03em;
+    }
+    .btn-primary { background: var(--blue-bright); color: var(--white); box-shadow: 0 8px 28px rgba(37,87,214,0.35); }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.6); }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+
+    .tag {
+      display: inline-block; font-size: 0.75rem; font-family: var(--font-head);
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--blue-bright); background: var(--blue-sky);
+      padding: 5px 14px; border-radius: 50px; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-head); font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; color: var(--blue-deep);
+    }
+    .section-title span { color: var(--blue-bright); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 5%; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    nav.scrolled { background: rgba(255,255,255,0.97); box-shadow: 0 2px 20px rgba(10,31,92,0.1); backdrop-filter: blur(10px); }
+    .nav-logo { font-family: var(--font-head); font-size: 1.35rem; font-weight: 800; color: var(--white); transition: color var(--transition); }
+    .nav-logo .dot { color: var(--accent); }
+    nav.scrolled .nav-logo { color: var(--blue-deep); }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { font-family: var(--font-head); font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.85); transition: color var(--transition); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width var(--transition); border-radius: 2px; }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    nav.scrolled .nav-links a { color: var(--gray-800); }
+    nav.scrolled .nav-links a:hover { color: var(--blue-bright); }
+    nav.scrolled .nav-links a.active { color: var(--blue-bright); }
+    .nav-cta { background: var(--blue-bright); color: var(--white) !important; padding: 10px 22px; border-radius: 50px; box-shadow: 0 4px 16px rgba(37,87,214,0.35); }
+    .nav-cta:hover { background: var(--blue-light) !important; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+    .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+    nav.scrolled .nav-hamburger span { background: var(--blue-deep); }
+
+    /* MOBILE MENU */
+    .mobile-menu { position: fixed; inset: 0; z-index: 999; background: var(--blue-deep); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu a { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; color: var(--white); letter-spacing: 0.04em; transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close { position: absolute; top: 24px; right: 5%; background: none; border: none; cursor: pointer; color: rgba(255,255,255,0.6); font-size: 1.5rem; }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 55%, var(--blue-bright) 100%);
+      padding: 160px 0 110px; position: relative; overflow: hidden; text-align: center;
+    }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 80% 20%, rgba(0,194,255,0.15) 0%, transparent 50%), radial-gradient(circle at 10% 80%, rgba(37,87,214,0.3) 0%, transparent 40%); pointer-events: none; }
+    .page-hero-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .page-hero-breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.82rem; color: rgba(255,255,255,0.5); font-family: var(--font-head); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 24px; }
+    .page-hero-breadcrumb a { color: rgba(255,255,255,0.5); transition: color var(--transition); }
+    .page-hero-breadcrumb a:hover { color: var(--accent); }
+    .page-hero-breadcrumb span { color: rgba(255,255,255,0.25); }
+    .page-hero-tag { display: inline-block; font-size: 0.75rem; font-family: var(--font-head); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(0,194,255,0.12); border: 1px solid rgba(0,194,255,0.3); padding: 5px 14px; border-radius: 50px; margin-bottom: 20px; }
+    .page-hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.1; color: var(--white); margin-bottom: 20px; }
+    .page-hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--blue-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .page-hero-desc { font-size: 1.1rem; color: rgba(255,255,255,0.7); line-height: 1.75; max-width: 580px; margin: 0 auto 36px; }
+    .page-hero-stats { display: flex; justify-content: center; gap: 48px; margin-top: 52px; flex-wrap: wrap; }
+    .phs { text-align: center; }
+    .phs-num { font-family: var(--font-head); font-size: 2.4rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .phs-num span { color: var(--accent); }
+    .phs-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 6px; }
+    .phs-divider { width: 1px; background: rgba(255,255,255,0.15); align-self: stretch; }
+
+    /* WHO WE ARE */
+    .quienes {
+      padding: 120px 0;
+      background: var(--white);
+    }
+    .quienes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .quienes-visual { position: relative; }
+    .quienes-visual-main {
+      border-radius: 24px; overflow: hidden;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .quienes-visual-main::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgba(0,194,255,0.2) 0%, transparent 60%); }
+    .qv-pattern { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 44px; position: relative; z-index: 1; width: 100%; }
+    .qv-dot {
+      aspect-ratio: 1; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      transition: var(--transition);
+    }
+    .qv-dot:hover { background: rgba(255,255,255,0.18); transform: scale(1.1); }
+    .qv-dot.accent { background: rgba(0,194,255,0.2); border-color: rgba(0,194,255,0.4); }
+    .quienes-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--white); border-radius: 16px;
+      padding: 18px 24px; box-shadow: 0 20px 50px rgba(10,31,92,0.18);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .qb-num { font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--blue-bright); line-height: 1; }
+    .qb-text { font-size: 0.82rem; color: var(--gray-500); max-width: 90px; line-height: 1.4; }
+    .quienes-content { padding-left: 10px; }
+    .quienes-content p { color: var(--gray-500); line-height: 1.8; margin-top: 16px; font-size: 1.02rem; }
+    .quienes-content p + p { margin-top: 14px; }
+    .quienes-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .quienes-pill { display: flex; align-items: center; gap: 8px; padding: 10px 18px; background: var(--gray-100); border: 1px solid var(--gray-300); border-radius: 50px; font-family: var(--font-head); font-size: 0.82rem; font-weight: 600; color: var(--gray-800); transition: var(--transition); }
+    .quienes-pill:hover { border-color: var(--blue-bright); color: var(--blue-bright); background: var(--blue-sky); }
+
+    /* CULTURA / MISION VISION */
+    .cultura {
+      padding: 120px 0;
+      background: var(--blue-deep);
+      position: relative; overflow: hidden;
+    }
+    .cultura::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 50px 50px; }
+    .cultura-header { text-align: center; margin-bottom: 80px; position: relative; z-index: 1; }
+    .cultura-header .section-title { color: var(--white); }
+    .cultura-header p { color: rgba(255,255,255,0.55); margin-top: 12px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+    .cultura-header .tag { background: rgba(0,194,255,0.12); color: var(--accent); border: 1px solid rgba(0,194,255,0.25); }
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; position: relative; z-index: 1; }
+    .mv-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius); padding: 48px 40px;
+      position: relative; overflow: hidden; transition: var(--transition);
+    }
+    .mv-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(0,194,255,0.3); transform: translateY(-4px); }
+    .mv-card::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue-bright), var(--accent)); }
+    .mv-label { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .mv-icon { font-size: 2.4rem; margin-bottom: 20px; }
+    .mv-title { font-family: var(--font-head); font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+    .mv-text { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.8; }
+
+    /* VALORES */
+    .valores {
+      padding: 120px 0;
+      background: var(--gray-100);
+    }
+    .valores-header { text-align: center; margin-bottom: 70px; }
+    .valores-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .valor-card {
+      background: var(--white); border: 1px solid var(--gray-300);
+      border-radius: var(--radius); padding: 40px 28px;
+      text-align: center; transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .valor-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue-bright), var(--accent)); transform: scaleX(0); transition: transform var(--transition); transform-origin: left; }
+    .valor-card:hover { border-color: var(--blue-light); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(37,87,214,0.1); }
+    .valor-card:hover::after { transform: scaleX(1); }
+    .valor-icon { font-size: 2.4rem; margin-bottom: 20px; display: block; }
+    .valor-name { font-family: var(--font-head); font-size: 1.05rem; font-weight: 800; color: var(--blue-deep); margin-bottom: 12px; }
+    .valor-desc { font-size: 0.88rem; color: var(--gray-500); line-height: 1.7; }
+
+    /* QUÉ SIGNIFICA TALENTARY */
+    .significado {
+      padding: 120px 0;
+      background: var(--white);
+    }
+    .significado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .significado-content { }
+    .significado-content p { color: var(--gray-500); line-height: 1.8; margin-top: 16px; font-size: 1.02rem; }
+    .significado-content p + p { margin-top: 14px; }
+    .sig-quote {
+      margin-top: 36px;
+      background: var(--blue-sky); border-left: 4px solid var(--blue-bright);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 24px 28px;
+    }
+    .sig-quote p { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--blue-deep); line-height: 1.5; font-style: italic; margin: 0; }
+    .sig-quote span { display: block; margin-top: 8px; font-size: 0.82rem; font-style: normal; color: var(--gray-500); font-family: var(--font-body); font-weight: 400; }
+    .significado-visual {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      border-radius: 24px; padding: 56px 44px;
+      position: relative; overflow: hidden;
+    }
+    .significado-visual::before { content: 'T'; position: absolute; right: -20px; bottom: -30px; font-family: var(--font-head); font-size: 220px; font-weight: 800; color: rgba(255,255,255,0.04); line-height: 1; }
+    .sv-word {
+      font-family: var(--font-head); font-size: 3.8rem; font-weight: 800;
+      color: var(--white); line-height: 1; margin-bottom: 10px;
+    }
+    .sv-sub { font-size: 0.95rem; color: rgba(255,255,255,0.5); margin-bottom: 48px; }
+    .sv-traits { display: flex; flex-direction: column; gap: 14px; }
+    .sv-trait { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px 18px; transition: var(--transition); }
+    .sv-trait:hover { background: rgba(255,255,255,0.1); }
+    .st-ico { font-size: 1.1rem; }
+    .st-name { font-family: var(--font-head); font-size: 0.92rem; font-weight: 700; color: var(--white); flex: 1; }
+    .st-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+
+    /* EQUIPO / PILARES */
+    .pilares {
+      padding: 120px 0;
+      background: var(--white);
+    }
+    .pilares-header { text-align: center; margin-bottom: 70px; }
+    .pilares-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .pilar-card {
+      border: 1px solid var(--gray-300); border-radius: var(--radius); padding: 44px 32px;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .pilar-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue-bright), var(--accent)); transform: scaleX(0); transition: transform var(--transition); transform-origin: left; }
+    .pilar-card:hover { border-color: var(--blue-light); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(37,87,214,0.1); }
+    .pilar-card:hover::before { transform: scaleX(1); }
+    .pilar-num { font-family: var(--font-head); font-size: 3.5rem; font-weight: 800; color: var(--blue-sky); line-height: 1; margin-bottom: 16px; }
+    .pilar-title { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 12px; }
+    .pilar-desc { font-size: 0.9rem; color: var(--gray-500); line-height: 1.7; }
+
+    /* CTA */
+    .cta-strip { padding: 100px 0; background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 60%, var(--blue-bright) 100%); position: relative; overflow: hidden; }
+    .cta-strip::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 50%, rgba(0,194,255,0.15) 0%, transparent 50%), radial-gradient(circle at 85% 30%, rgba(37,87,214,0.3) 0%, transparent 40%); }
+    .cta-strip-content { position: relative; z-index: 1; text-align: center; max-width: 680px; margin: 0 auto; }
+    .cta-strip h2 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--white); margin-bottom: 16px; line-height: 1.2; }
+    .cta-strip h2 span { color: var(--accent); }
+    .cta-strip p { font-size: 1.05rem; color: rgba(255,255,255,0.65); margin-bottom: 40px; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer { background: var(--gray-800); padding: 80px 0 0; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-brand-name { font-family: var(--font-head); font-size: 1.6rem; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+    .footer-brand-name span { color: var(--accent); }
+    .footer-desc { font-size: 0.9rem; color: rgba(255,255,255,0.45); line-height: 1.75; max-width: 280px; }
+    .footer-col h4 { font-family: var(--font-head); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a { font-size: 0.9rem; color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+    .footer-bottom p { font-size: 0.85rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { font-size: 0.85rem; color: rgba(255,255,255,0.3); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--accent); }
+
+    /* WA FAB */
+    .wa-fab { position: fixed; bottom: 32px; right: 32px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 28px rgba(37,211,102,0.45); z-index: 900; transition: transform var(--transition), box-shadow var(--transition); }
+    .wa-fab:hover { transform: scale(1.1); box-shadow: 0 14px 40px rgba(37,211,102,0.55); }
+    .wa-fab svg { width: 28px; height: 28px; fill: var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .quienes-grid, .significado-grid { grid-template-columns: 1fr; gap: 60px; }
+      .quienes-visual { display: none; }
+      .quienes-content { padding-left: 0; }
+      .mv-grid { grid-template-columns: 1fr; gap: 20px; }
+      .valores-grid { grid-template-columns: 1fr 1fr; }
+      .pilares-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .valores-grid { grid-template-columns: 1fr 1fr; }
+      .pilares-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .page-hero-stats { gap: 24px; }
+      .phs-divider { display: none; }
+      .cta-btns { flex-direction: column; align-items: center; }
+    }
+    @media (max-width: 480px) {
+      .valores-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="index.html">Inicio</a>
+  <a href="conocenos.html">Conócenos</a>
+  <a href="servicios.html">Servicios</a>
+  <a href="contacto.html">Contáctanos</a>
+</div>
+
+<nav id="navbar">
+  <a href="../index.html" class="nav-logo">Talentary<span class="dot">.</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="conocenos.html" class="active">Conócenos</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="contacto.html" class="nav-cta">Contáctanos</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="page-hero-breadcrumb">
+        <a href="../index.html">Inicio</a>
+        <span>/</span>
+        <span style="color:rgba(255,255,255,0.75)">Conócenos</span>
+      </div>
+      <span class="page-hero-tag">Nuestra historia</span>
+      <h1>¿<em>Quiénes</em> somos?</h1>
+      <p class="page-hero-desc">
+        Desafiamos lo convencional para mejorar la competitividad de las empresas, sumando creatividad e innovación con una propuesta de valor distinta.
+      </p>
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <a href="contacto.html" class="btn btn-primary">Trabajemos juntos →</a>
+        <a href="#cultura" class="btn btn-outline">Conocer nuestra cultura</a>
+      </div>
+      <div class="page-hero-stats">
+        <div class="phs"><div class="phs-num">+8<span>años</span></div><div class="phs-label">de experiencia</div></div>
+        <div class="phs-divider"></div>
+        <div class="phs"><div class="phs-num">95<span>%</span></div><div class="phs-label">renovación de contratos</div></div>
+        <div class="phs-divider"></div>
+        <div class="phs"><div class="phs-num">+100</div><div class="phs-label">clientes satisfechos</div></div>
+        <div class="phs-divider"></div>
+        <div class="phs"><div class="phs-num">12<span>+</span></div><div class="phs-label">sectores atendidos</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section class="quienes">
+  <div class="container">
+    <div class="quienes-grid">
+      <div class="quienes-visual reveal-left">
+        <div class="quienes-visual-main">
+          <div class="qv-pattern">
+            <div class="qv-dot">🎯</div>
+            <div class="qv-dot accent">🤝</div>
+            <div class="qv-dot">💡</div>
+            <div class="qv-dot">🚀</div>
+            <div class="qv-dot">⭐</div>
+            <div class="qv-dot accent">🏆</div>
+            <div class="qv-dot">🧠</div>
+            <div class="qv-dot accent">❤️</div>
+            <div class="qv-dot">📈</div>
+          </div>
+        </div>
+        <div class="quienes-badge">
+          <div class="qb-num">2017</div>
+          <div class="qb-text">Fundada en Lima, Perú</div>
+        </div>
+      </div>
+      <div class="quienes-content reveal-right">
+        <span class="tag">Nuestra esencia</span>
+        <h2 class="section-title">Aliados estratégicos<br />de tu <span>empresa</span></h2>
+        <p>Nuestro propósito es desafiar lo convencional para mejorar la competitividad de las empresas, sumando creatividad e innovación para ofrecer un servicio con una propuesta de valor distinta.</p>
+        <p>Atendemos a clientes en los principales sectores económicos del país, convirtiéndonos en su aliado estratégico y logrando un índice de renovación de contratos superior al 95%.</p>
+        <p>Creemos que el verdadero talento no se mide solo en conocimientos, sino en la capacidad de aprender, desaprender y evolucionar continuamente.</p>
+        <div class="quienes-pills">
+          <div class="quienes-pill">🏢 Retail</div>
+          <div class="quienes-pill">💊 Salud</div>
+          <div class="quienes-pill">📦 Logística</div>
+          <div class="quienes-pill">📡 Telecom</div>
+          <div class="quienes-pill">💻 Tecnología</div>
+          <div class="quienes-pill">💰 Finanzas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURA: MISIÓN & VISIÓN -->
+<section class="cultura" id="cultura">
+  <div class="container">
+    <div class="cultura-header reveal">
+      <span class="tag">Cultura Talentary</span>
+      <h2 class="section-title">Nuestra misión<br />y visión</h2>
+      <p>Los principios que guían cada decisión, cada proceso y cada relación que construimos.</p>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card reveal">
+        <div class="mv-label">Misión</div>
+        <div class="mv-icon">🎯</div>
+        <div class="mv-title">Lo que hacemos hoy</div>
+        <p class="mv-text">Impulsar la competitividad de las empresas mediante soluciones especializadas en talento y tecnología, con honestidad como base para construir relaciones duraderas, a través de personas alineadas con su vocación y orientadas a lograr resultados eficientes en cada proceso.</p>
+      </div>
+      <div class="mv-card reveal reveal-delay-1">
+        <div class="mv-label">Visión</div>
+        <div class="mv-icon">🌟</div>
+        <div class="mv-title">Hacia dónde vamos</div>
+        <p class="mv-text">Ser el grupo empresarial líder en el Perú, reconocido por la eficiente administración de personal y gestión de procesos, ofreciendo servicios innovadores para convertirnos en socios estratégicos y trabajar por un futuro mejor para las empresas y las personas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="valores">
+  <div class="container">
+    <div class="valores-header reveal">
+      <span class="tag">Nuestros valores</span>
+      <h2 class="section-title">Los principios que<br /><span>nos definen</span></h2>
+      <p style="color:var(--gray-500);margin-top:12px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;">Cada interacción con nuestros clientes y candidatos está guiada por estos valores fundamentales.</p>
+    </div>
+    <div class="valores-grid">
+      <div class="valor-card reveal">
+        <span class="valor-icon">🤝</span>
+        <div class="valor-name">Honestidad</div>
+        <p class="valor-desc">Actuamos con transparencia y ética en cada proceso, construyendo relaciones de confianza duraderas con clientes y candidatos.</p>
+      </div>
+      <div class="valor-card reveal reveal-delay-1">
+        <span class="valor-icon">🚀</span>
+        <div class="valor-name">Innovación</div>
+        <p class="valor-desc">Desafiamos lo convencional y adoptamos nuevas metodologías y tecnologías para ofrecer soluciones más eficientes y creativas.</p>
+      </div>
+      <div class="valor-card reveal reveal-delay-2">
+        <span class="valor-icon">🎯</span>
+        <div class="valor-name">Compromiso</div>
+        <p class="valor-desc">Nos involucramos profundamente en cada proceso, asumiendo los objetivos del cliente como propios y entregando resultados consistentes.</p>
+      </div>
+      <div class="valor-card reveal reveal-delay-3">
+        <span class="valor-icon">❤️</span>
+        <div class="valor-name">Vocación de servicio</div>
+        <p class="valor-desc">Genuinamente nos importan las personas: las que contratan y las que buscan trabajo. Ese propósito humano es el corazón de Talentary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ SIGNIFICA TALENTARY -->
+<section class="significado">
+  <div class="container">
+    <div class="significado-grid">
+      <div class="significado-content reveal-left">
+        <span class="tag">¿Qué significa?</span>
+        <h2 class="section-title">El significado<br />de <span>Talentary</span></h2>
+        <p>La palabra "Talentary" significa talentoso o talentosa. Pero para nosotros tiene un significado más profundo que va más allá de la definición literal.</p>
+        <p>Creemos que todos poseen un talento único, que no se encuentra en la cantidad de conocimientos, sino en la capacidad de aprender, desaprender y evolucionar continuamente en su desarrollo personal y profesional.</p>
+        <div class="sig-quote">
+          <p>"El talento no está en lo que sabes hoy, sino en tu capacidad de seguir aprendiendo mañana."</p>
+          <span>— Filosofía Talentary Empresas</span>
+        </div>
+      </div>
+      <div class="significado-visual reveal-right">
+        <div class="sv-word">Talent<span style="color:var(--accent)">ary</span></div>
+        <div class="sv-sub">adj. Talentoso, talentosa — y mucho más.</div>
+        <div class="sv-traits">
+          <div class="sv-trait">
+            <span class="st-ico">📚</span>
+            <span class="st-name">Aprender</span>
+            <span class="st-desc">Absorber lo nuevo</span>
+          </div>
+          <div class="sv-trait">
+            <span class="st-ico">🔄</span>
+            <span class="st-name">Desaprender</span>
+            <span class="st-desc">Soltar lo que ya no sirve</span>
+          </div>
+          <div class="sv-trait">
+            <span class="st-ico">🌱</span>
+            <span class="st-name">Evolucionar</span>
+            <span class="st-desc">Crecer continuamente</span>
+          </div>
+          <div class="sv-trait">
+            <span class="st-ico">🤝</span>
+            <span class="st-name">Conectar</span>
+            <span class="st-desc">Personas con propósito</span>
+          </div>
+          <div class="sv-trait">
+            <span class="st-ico">💡</span>
+            <span class="st-name">Innovar</span>
+            <span class="st-desc">Desafiar lo convencional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="pilares" style="background:var(--gray-100)">
+  <div class="container">
+    <div class="pilares-header reveal">
+      <span class="tag">Nuestros pilares</span>
+      <h2 class="section-title">Lo que nos hace<br /><span>diferentes</span></h2>
+      <p style="color:var(--gray-500);margin-top:12px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;">Las razones por las que más de 100 empresas confían en Talentary año tras año.</p>
+    </div>
+    <div class="pilares-grid">
+      <div class="pilar-card reveal">
+        <div class="pilar-num">01</div>
+        <div class="pilar-title">Enfoque humano y estratégico</div>
+        <p class="pilar-desc">No somos una bolsa de empleo. Somos consultores de talento que entendemos el negocio de nuestros clientes y diseñamos soluciones a su medida.</p>
+      </div>
+      <div class="pilar-card reveal reveal-delay-1">
+        <div class="pilar-num">02</div>
+        <div class="pilar-title">Metodología probada</div>
+        <p class="pilar-desc">Combinamos evaluaciones psicométricas, entrevistas por competencias (BEI) y verificación de referencias para garantizar la calidad de cada candidato.</p>
+      </div>
+      <div class="pilar-card reveal reveal-delay-2">
+        <div class="pilar-num">03</div>
+        <div class="pilar-title">Velocidad y cobertura nacional</div>
+        <p class="pilar-desc">Con más de 50,000 candidatos en nuestra base de datos activa, entregamos la primera terna en 72 horas y operamos en todo el territorio peruano.</p>
+      </div>
+      <div class="pilar-card reveal">
+        <div class="pilar-num">04</div>
+        <div class="pilar-title">Compromiso post-colocación</div>
+        <p class="pilar-desc">Nuestro acompañamiento no termina cuando el candidato firma. Hacemos seguimiento durante los primeros 90 días y ofrecemos garantía de reemplazo.</p>
+      </div>
+      <div class="pilar-card reveal reveal-delay-1">
+        <div class="pilar-num">05</div>
+        <div class="pilar-title">Especialización sectorial</div>
+        <p class="pilar-desc">Contamos con consultores especializados en retail, salud, logística, tecnología y finanzas. Conocemos el lenguaje y los estándares de cada industria.</p>
+      </div>
+      <div class="pilar-card reveal reveal-delay-2">
+        <div class="pilar-num">06</div>
+        <div class="pilar-title">Relaciones a largo plazo</div>
+        <p class="pilar-desc">Un 95% de nuestros clientes renueva contrato cada año. Eso no es casualidad: es el resultado de una relación basada en resultados y confianza mutua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-strip">
+  <div class="container">
+    <div class="cta-strip-content reveal">
+      <h2>¿Listo para ser parte<br />de nuestra <span>historia?</span></h2>
+      <p>Únete a las más de 100 empresas que ya confían en Talentary para gestionar su talento humano.</p>
+      <div class="cta-btns">
+        <a href="contacto.html" class="btn btn-primary">Solicitar cotización gratuita →</a>
+        <a href="servicios.html" class="btn btn-outline">Ver nuestros servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Talentary<span>.</span></div>
+        <p class="footer-desc">Outsourcing especializado en talento, activaciones en PDV y operaciones logísticas. Conectamos personas apasionadas con empresas que quieren crecer.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="conocenos.html">Conócenos</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="contacto.html">Contáctanos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/51983715827" target="_blank">+51 983 715 827</a></li>
+          <li><a href="mailto:contacto@talentaryempresas.com">contacto@talentaryempresas.com</a></li>
+          <li><a href="mailto:teescuchamos@talentaryempresas.com">teescuchamos@talentaryempresas.com</a></li>
+          <li>San Isidro, Lima – Perú</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Talentary Empresas. Todos los derechos reservados.</p>
+      <div class="footer-bottom-links">
+        <a href="../index.html">Inicio</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/51983715827" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('mobileClose').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }), { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
